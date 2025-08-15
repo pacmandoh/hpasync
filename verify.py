@@ -275,10 +275,10 @@ async def main():
     and outputs a summary table and optional JSON summary.
     """
     parser = argparse.ArgumentParser(description="Verify HPA download results (XML vs metadata vs local files)")
-    parser.add_argument("--indir", default="./HPA_download", help="metadata root directory (default ./HPA_download)")
-    parser.add_argument("--out", default="./verify_stats.json", help="output summary JSON path")
-    parser.add_argument("--concurrency", type=int, default=8, help="concurrent requests (default 8)")
-    parser.add_argument("--debug", action="store_true", help="print detailed difference lists")
+    parser.add_argument("-i", "--indir", default="./HPA_download", help="metadata root directory (default ./HPA_download)")
+    parser.add_argument("-o", "--out", default="./verify_stats.json", help="output summary JSON path")
+    parser.add_argument("-c", "--concurrency", type=int, default=8, help="concurrent requests (default 8)")
+    parser.add_argument("-D", "--debug", action="store_true", help="print detailed difference lists")
     args = parser.parse_args()
 
     setup_logging(debug=args.debug)
