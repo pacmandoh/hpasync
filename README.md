@@ -47,19 +47,20 @@ Run the main script with your protein list and desired options:
 python main.py --protein-list protein_list.txt --outdir ./HPA_download --concurrency 8 --delay 0.5 --retries 3 --debug
 ```
 
-![fetch_download](img/fetch_download.png)
-![download_info](img/fetch_info.png)
+![fetch](img/fetch.png)
 
 ## Command Line Arguments
 
-| Argument          | Description                                           | Default  |
-|-------------------|-------------------------------------------------------|----------|
-| `--protein-list`  | Path to a text file containing a list of protein IDs (one per line). | Required |
-| `--outdir`        | Output directory where images and metadata will be saved. | Required |
-| `--concurrency`   | Number of concurrent download tasks.                  | 8        |
-| `--delay`         | Delay interval (in seconds) between requests to avoid server overload. | 0.5      |
-| `--retries`       | Number of retry attempts for failed downloads.        | 3        |
-| `--debug`         | Enable debug mode to display detailed logs.           | False    |
+| Argument          | Short | Description                                                | Default          |
+|-------------------|-------|------------------------------------------------------------|------------------|
+| `--protein-list`  | `-p`  | Path to a text file containing protein IDs (one per line). | Required         |
+| `--outdir`        | `-o`  | Output root directory for saving images and metadata.      | `./HPA_download` |
+| `--concurrency`   | `-c`  | Maximum number of concurrent download tasks.               | 6                |
+| `--delay`         | `-d`  | Request interval in seconds to avoid server overload.      | 0.5              |
+| `--retries`       | `-r`  | Number of retry attempts on failed requests.               | 3                |
+| `--timeout`       | `-t`  | Timeout per request in seconds.                            | 30               |
+| `--debug`         | `-D`  | Enable DEBUG logging for detailed output.                  | False            |
+| `--help`          | `-h`  | Show help message and exit.                                | N/A              |
 
 ## Output Files and Structure
 
@@ -115,12 +116,13 @@ python verify.py
 
 ### Command Line Arguments
 
-| Argument        | Description                                           | Default             |
-|-----------------|-------------------------------------------------------|---------------------|
-| `--indir`       | Metadata root directory                               | ./HPA_download      |
-| `--out`         | Output summary JSON path                              | ./verify_stats.json |
-| `--concurrency` | Number of concurrent HTTP requests                    | 8                   |
-| `--debug`       | Enable debug logging with detailed difference lists   | False               |
+| Argument        | Short | Description                                              | Default              |
+|-----------------|-------|----------------------------------------------------------|----------------------|
+| `--indir`       | `-i`  | Root directory of the downloaded dataset to verify.      | `./HPA_download`     |
+| `--out`         | `-o`  | Output path for the summary JSON report.                 | `./verify_stats.json`|
+| `--concurrency` | `-c`  | Number of concurrent HTTP requests for verification.     | 8                    |
+| `--debug`       | `-D`  | Enable debug logging to print detailed difference lists. | False                |
+| `--help`        | `-h`  | Show help message and exit.                              | N/A                  |
 
 For questions or issues, please contact me.
 
